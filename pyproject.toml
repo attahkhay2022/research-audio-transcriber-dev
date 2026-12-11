@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-audio-transcriber"
+version = "0.2.0"
+description = "Local research audio transcription and review tools"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = ["faster-whisper>=1.2,<2", "python-docx>=1.1,<2", "numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+speakers = ["pyannote.audio>=4,<5", "torch>=2.6", "praat-parselmouth>=0.4.5,<1"]
+twi = ["transformers>=4.48,<5", "torch>=2.6"]
+
+[project.scripts]
+research-transcriber = "research_transcriber.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
